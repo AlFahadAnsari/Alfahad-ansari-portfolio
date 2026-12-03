@@ -44,8 +44,8 @@ function glowTexture() {
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 const KEYS = [
-  { p: 0, pos: [1.9, 1.5, 2.42], tgt: [-0.6, 0.88, 0.5] },
-  { p: 0.22, pos: [1.2, 1.58, 1.85], tgt: [-0.1, 1.12, 0.05] },
+  { p: 0, pos: [2.73, 1.24, 1.83], tgt: [-0.19, 0.94, 0.84] },
+  { p: 0.22, pos: [1.55, 1.38, 1.7], tgt: [-0.1, 1.1, 0.1] },
   { p: 0.5, pos: [0.42, 1.48, 1.3], tgt: [0, 1.3, -0.2] },
   { p: 0.82, pos: [0, 1.31, 0.84], tgt: [0, 1.3, -0.2] },
   { p: 1, pos: [0, 1.31, 0.78], tgt: [0, 1.3, -0.2] },
@@ -196,10 +196,11 @@ function Person({ progress, settings, pulse }: { progress: MotionValue<number>; 
         <planeGeometry args={[1.25, 0.75]} />
         <meshBasicMaterial map={shadow} transparent depthWrite={false} toneMapped={false} />
       </mesh>
+      {/* drawn over the desk and keyboard: his arms rest above them, so nothing in the set may slice through the photo */}
       {tex && (
-        <mesh position={[(0.5 - ME.hand.u) * w, base + ME.height / 2, 0]} renderOrder={2}>
+        <mesh position={[(0.5 - ME.hand.u) * w, base + ME.height / 2, 0]} renderOrder={10}>
           <planeGeometry args={[w, ME.height]} />
-          <meshBasicMaterial ref={mat} map={tex[0]} transparent alphaTest={0.1} side={THREE.DoubleSide} toneMapped={false} />
+          <meshBasicMaterial ref={mat} map={tex[0]} transparent alphaTest={0.1} depthTest={false} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
         </mesh>
       )}
     </group>
@@ -375,7 +376,7 @@ function Workstation({ m, painter, settings, pulse }: { m: Mats; painter: Screen
 
 function Rig({ progress, settings, fpsRef, mouse, painter }: SceneProps & { mouse: RefObject<{ x: number; y: number }>; painter: ScreenPainter }) {
   const { camera, size } = useThree();
-  const look = useMemo(() => new THREE.Vector3(-0.6, 0.88, 0.5), []);
+  const look = useMemo(() => new THREE.Vector3(-0.19, 0.94, 0.84), []);
   const pos = useMemo(() => new THREE.Vector3(), []);
   const tgt = useMemo(() => new THREE.Vector3(), []);
   const frames = useRef({ n: 0, t: 0 });
@@ -497,7 +498,7 @@ export default function RobotScene({ progress, settings, fpsRef }: SceneProps) {
       <Canvas
         frameloop={frameloop}
         dpr={[1, 1.75]}
-        camera={{ position: [1.9, 1.5, 2.42], fov: 38, near: 0.05, far: 40 }}
+        camera={{ position: [2.73, 1.24, 1.83], fov: 38, near: 0.05, far: 40 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
         onCreated={({ gl, scene }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
