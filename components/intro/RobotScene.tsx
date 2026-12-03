@@ -80,19 +80,30 @@ type Mats = ReturnType<typeof useMaterials>;
 /* ------------------------------------------------------------------ me */
 
 /**
- * Real photo of Alfahad typing (three frames: rest, index tap, reach), background removed.
+ * Vector illustration of Alfahad typing, traced from his photo (four frames that differ only in the fingers).
  * `hand` is where his typing hand sits in the mirrored frame (0..1 from left, 0..1 from bottom).
  */
 const ME = {
   frames: [0, 1, 2, 3].map((i) => `/me/alfahad-typing-${i}.webp`),
-  aspect: 977 / 1400,
+  aspect: 979 / 1400,
   height: 1.36,
-  hand: { u: 0.74, v: 0.66 },
+  hand: { u: 0.725, v: 0.677 },
   /** world point the hand rests on: the middle of the keyboard */
   pivot: [0.04, 0.83, 0.4] as const,
 };
-/** frames: 0 both hands resting, 1 near hand taps, 2 far hand taps, 3 near hand reaches. Alternating hands reads as real typing. */
-const STROKE = [0, 1, 0, 2, 0, 3, 0, 2];
+/**
+ * frames: 0 both hands resting, 1 near hand taps, 2 far hand taps, 3 near hand reaches.
+ * Press, release, other hand: alternating hands reads as real typing.
+ */
+const STROKE = [1, 0, 2, 0, 3, 0, 2, 0];
+/** one stroke step per ~20px of intro scroll (the intro scrolls ~1 progress unit over ~2,200px) */
+const STEPS_PER_PROGRESS = 110;
+/** fastest a finger can move, seconds per step */
+const MIN_STEP = 0.055;
+/** how long the scroll must be still before both hands settle on the keys */
+const REST_AFTER = 0.14;
+/** cross-fade between frames so fingers move instead of popping */
+const BLEND = 0.08;
 /** keyboard columns under each hand, for the key flashes */
 const HAND_COLS = { near: [8, 12], far: [3, 7] } as const;
 
@@ -106,14 +117,16 @@ type Pulse = { count: number; hand: keyof typeof HAND_COLS };
 function Person({ progress, settings, pulse }: { progress: MotionValue<number>; settings: RefObject<IntroSettings>; pulse: Pulse }) {
   const group = useRef<THREE.Group>(null);
   const mat = useRef<THREE.MeshBasicMaterial>(null);
+  const prevMat = useRef<THREE.MeshBasicMaterial>(null);
   const [tex, setTex] = useState<THREE.Texture[] | null>(null);
-  const clock = useRef({ t: 0, step: 0, gap: 1 });
+  const typing = useRef({ last: -1, acc: 0, still: 1, cool: 0, step: STROKE.length - 1, frame: 0, fade: 0 });
   const shadow = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = c.height = 128;
     const g = c.getContext("2d")!;
     const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    grad.addColorStop(0, "rgba(0,0,0,0.75)");
+    grad.addColorStop(0, "rgba(0,0,0,0.92)");
+    grad.addColorStop(0.45, "rgba(0,0,0,0.6)");
     grad.addColorStop(1, "rgba(0,0,0,0)");
     g.fillStyle = grad;
     g.fillRect(0, 0, 128, 128);
@@ -162,29 +175,49 @@ function Person({ progress, settings, pulse }: { progress: MotionValue<number>; 
     g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, target, 1 - Math.exp(-dt * 8));
 
     const m = mat.current;
-    if (!m || !tex) return;
+    const pm = prevMat.current;
+    if (!m || !pm || !tex) return;
     // fade out as the camera pushes into the screen
     const p = progress.get();
-    m.opacity = 1 - THREE.MathUtils.smoothstep(p, 0.5, 0.6);
-    g.visible = m.opacity > 0.01;
+    const vis = 1 - THREE.MathUtils.smoothstep(p, 0.5, 0.6);
+    g.visible = vis > 0.01;
 
-    // typing: ~2.5 strokes/s idle, up to ~16/s while scrolling fast
-    const v = Math.abs(progress.getVelocity());
-    const rate = 2.5 + Math.min(13.5, v * 32);
-    const c = clock.current;
-    c.t += dt * rate;
-    if (c.t >= c.gap) {
-      c.t = 0;
-      c.gap = 0.65 + Math.random() * 0.7; // human rhythm, not a metronome
-      c.step = (c.step + 1) % STROKE.length;
-      const f = STROKE[c.step];
-      m.map = tex[f];
-      if (f !== 0) {
-        pulse.count++;
-        pulse.hand = f === 2 ? "far" : "near";
-        if (v > 0.02 && settings.current?.sound) settings.current.onType?.();
-      }
+    // typing is driven by scrolling only: distance scrolled becomes keystrokes, stillness rests the hands
+    const c = typing.current;
+    if (c.last < 0) c.last = p;
+    const moved = Math.abs(p - c.last);
+    c.last = p;
+    c.cool = Math.max(0, c.cool - dt);
+    if (moved > 1e-5) {
+      c.still = 0;
+      c.acc = Math.min(c.acc + moved * STEPS_PER_PROGRESS, 3);
+    } else {
+      c.still += dt;
     }
+    let next = c.frame;
+    if (c.still > REST_AFTER) {
+      next = 0;
+      c.acc = 0;
+    } else if (c.acc >= 1 && c.cool <= 0) {
+      c.acc -= 1;
+      c.cool = MIN_STEP;
+      c.step = (c.step + 1) % STROKE.length;
+      next = STROKE[c.step];
+    }
+    if (next !== c.frame) {
+      pm.map = tex[c.frame]; // outgoing pose fades out on top of the incoming one
+      m.map = tex[next];
+      c.fade = 1;
+      if (next !== 0) {
+        pulse.count++;
+        pulse.hand = next === 2 ? "far" : "near";
+        if (settings.current?.sound) settings.current.onType?.();
+      }
+      c.frame = next;
+    }
+    c.fade = Math.max(0, c.fade - dt / BLEND);
+    m.opacity = vis;
+    pm.opacity = vis * c.fade;
   });
 
   const w = ME.height * ME.aspect;
@@ -192,8 +225,9 @@ function Person({ progress, settings, pulse }: { progress: MotionValue<number>; 
   const base = py - ME.hand.v * ME.height; // feet sit slightly under the floor line, hidden by the desk shadow
   return (
     <group ref={group} position={[px, 0, pz]}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[(0.3 - ME.hand.u) * w, 0.004, 0.05]}>
-        <planeGeometry args={[1.25, 0.75]} />
+      {/* contact shadow under the chair base and shoes */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[(0.5 - ME.hand.u) * w, 0.004, 0]}>
+        <planeGeometry args={[w * 1.05, 0.42]} />
         <meshBasicMaterial map={shadow} transparent depthWrite={false} toneMapped={false} />
       </mesh>
       {/* drawn over the desk and keyboard: his arms rest above them, so nothing in the set may slice through the photo */}
@@ -201,6 +235,12 @@ function Person({ progress, settings, pulse }: { progress: MotionValue<number>; 
         <mesh position={[(0.5 - ME.hand.u) * w, base + ME.height / 2, 0]} renderOrder={10}>
           <planeGeometry args={[w, ME.height]} />
           <meshBasicMaterial ref={mat} map={tex[0]} transparent alphaTest={0.1} depthTest={false} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+        </mesh>
+      )}
+      {tex && (
+        <mesh position={[(0.5 - ME.hand.u) * w, base + ME.height / 2, 0]} renderOrder={11}>
+          <planeGeometry args={[w, ME.height]} />
+          <meshBasicMaterial ref={prevMat} map={tex[0]} transparent opacity={0} alphaTest={0.02} depthTest={false} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
         </mesh>
       )}
     </group>
@@ -242,7 +282,7 @@ function Workstation({ m, painter, settings, pulse }: { m: Mats; painter: Screen
     const t = state.clock.elapsedTime;
     const k = keys.current;
     if (k) {
-      // each of his keystrokes lights a key or two under his hand, plus a faint ambient flicker
+      // each of his keystrokes lights a key or two under his hand (keys only light while he types)
       if (pulse.count !== seen.current) {
         seen.current = pulse.count;
         for (let n = 0; n < 1 + Math.round(Math.random()); n++) {
@@ -252,7 +292,6 @@ function Workstation({ m, painter, settings, pulse }: { m: Mats; painter: Screen
           heat[r * 15 + c] = 1;
         }
       }
-      if (Math.random() < 0.04) heat[Math.floor(Math.random() * heat.length)] = 0.6;
       for (let i = 0; i < heat.length; i++) {
         heat[i] = Math.max(0, heat[i] - dt * 4);
         col.copy(base).lerp(hot, heat[i]);
