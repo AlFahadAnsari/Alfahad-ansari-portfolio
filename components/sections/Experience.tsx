@@ -32,7 +32,7 @@ export function Experience({ journeyLink = true }: { journeyLink?: boolean }) {
     <section id="experience" className="relative border-t border-line py-12 md:py-16">
       <div className="container-x">
         <SectionHeading
-          index="06"
+          index="07"
           label="Professional Experience"
           title={["Three roles.", accent("One"), "direction."]}
           intro="From interfaces, to products, to the systems around them. Each chapter widened what I own end to end."

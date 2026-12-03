@@ -59,7 +59,7 @@ export function AutomationExplorer() {
       </div>
 
       {/* Panel */}
-      <div className="min-w-0 rounded-3xl border border-line bg-ink-1 lg:col-span-8">
+      <div data-spotlight className="spotlight min-w-0 rounded-3xl border border-line bg-ink-1 lg:col-span-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={a.slug}

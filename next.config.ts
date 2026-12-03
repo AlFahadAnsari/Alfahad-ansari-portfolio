@@ -6,7 +6,10 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 85],
     formats: ["image/avif", "image/webp"],
-    localPatterns: [{ pathname: "/work/**", search: "" }],
+    localPatterns: [
+      { pathname: "/work/**", search: "" },
+      { pathname: "/me/**", search: "" },
+    ],
   },
   turbopack: {
     rules: {

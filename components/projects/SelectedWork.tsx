@@ -5,6 +5,7 @@ import { BrowserFrame } from "./Frames";
 import { StatusDot } from "./ProjectMeta";
 import { SystemMap } from "@/components/case-studies/SystemMap";
 import { Reveal } from "@/components/animations/Reveal";
+import { ClipReveal } from "@/components/animations/ClipReveal";
 import { cn } from "@/lib/utils";
 
 /**
@@ -35,7 +36,7 @@ function WorkCard({ project: p, index, total }: { project: Project; index: numbe
   const visualFirst = index % 2 === 1;
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-line bg-ink-1 shadow-[0_-24px_60px_-30px_rgb(0_0_0/0.9)]">
+    <article data-spotlight className="spotlight overflow-hidden rounded-3xl border border-line bg-ink-1 shadow-[0_-24px_60px_-30px_rgb(0_0_0/0.9)]">
       <div className="grid gap-5 p-5 md:gap-8 md:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
         {/* Content */}
         <div className={cn("flex flex-col lg:col-span-5", visualFirst && "lg:order-2")}>
@@ -84,7 +85,7 @@ function WorkCard({ project: p, index, total }: { project: Project; index: numbe
           <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6 lg:pt-8">
             <Link
               href={`/projects/${p.slug}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2.5 text-[13px] font-medium text-ink-0 transition-colors hover:bg-signal"
+              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2.5 text-[13px] font-medium text-ink-0 transition-colors hover:bg-signal"
             >
               Read the case study
               <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -108,7 +109,9 @@ function WorkCard({ project: p, index, total }: { project: Project; index: numbe
           ) : p.images?.desktop ? (
             <Link href={`/projects/${p.slug}`} data-cursor="View" className="group block overflow-hidden rounded-xl">
               <div className="transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]">
-                <BrowserFrame src={p.images.desktop} alt={`${p.name} homepage`} url={p.url} sizes="(min-width: 1024px) 55vw, 100vw" />
+                <ClipReveal>
+                  <BrowserFrame src={p.images.desktop} alt={`${p.name} homepage`} url={p.url} sizes="(min-width: 1024px) 55vw, 100vw" />
+                </ClipReveal>
               </div>
             </Link>
           ) : null}

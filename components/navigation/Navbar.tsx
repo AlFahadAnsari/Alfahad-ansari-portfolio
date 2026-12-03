@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { navLinks, personal } from "@/data/personal";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
@@ -11,13 +11,14 @@ import { useAnchorNav } from "./useAnchorNav";
 import { cn } from "@/lib/utils";
 
 /** Sections observed for the active nav pill; sub-sections map onto their nav item. */
-const SECTION_IDS = ["top", "about", "work", "automation", "experience", "skills", "process", "contact"];
-const NAV_FOR: Record<string, string> = { skills: "experience", process: "experience" };
+const SECTION_IDS = ["top", "about", "work", "automation", "infra", "experience", "skills", "process", "contact"];
+const NAV_FOR: Record<string, string> = { infra: "automation", skills: "experience", process: "experience" };
 
 export function Navbar() {
   const pathname = usePathname();
   const onAnchor = useAnchorNav();
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string>("top");
@@ -153,6 +154,7 @@ export function Navbar() {
           </div>
         </nav>
       </div>
+      <motion.div aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-signal/0 via-signal to-signal" />
     </motion.header>
   );
 }

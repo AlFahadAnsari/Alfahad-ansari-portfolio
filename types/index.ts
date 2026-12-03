@@ -182,4 +182,10 @@ export interface ProcessStep {
   title: string;
   description: string;
   outputs: string[];
+  /** Gantt bar on a 0–14 relative timeline (sized per project, not real weeks) */
+  bar: [number, number];
+  /** Milestone diamond: position on the timeline and its label */
+  milestone: { at: number; label: string };
+  /** Ongoing phase drawn as a repeating, hatched bar */
+  recurring?: boolean;
 }

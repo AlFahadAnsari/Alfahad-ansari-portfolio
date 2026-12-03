@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight, Briefcase, Download, Mail, Rocket } from "lucide-react";
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from "@/components/ui/brand-icons";
 import { personal } from "@/data/personal";
@@ -42,7 +43,7 @@ export function Contact() {
 
       <div className="container-x">
         <Reveal className="mb-6 flex items-center gap-4">
-          <span className="font-mono text-[11px] tracking-[0.14em] text-signal">09</span>
+          <span className="font-mono text-[11px] tracking-[0.14em] text-signal">10</span>
           <span className="h-px w-10 bg-line-strong" />
           <span className="eyebrow">Contact</span>
         </Reveal>
@@ -55,6 +56,16 @@ export function Contact() {
             />
           </h2>
           <Reveal className="md:col-span-4">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="relative size-14 shrink-0">
+                <Image src={personal.photo.avatar} alt="Alfahad Ansari" fill sizes="56px" className="rounded-full border border-signal/50 object-cover" />
+                <span className="absolute right-0 bottom-0 size-3.5 rounded-full border-2 border-ink-0 bg-emerald-400" />
+              </span>
+              <span>
+                <span className="block font-medium">{personal.name}</span>
+                <span className="block text-xs text-fg-dim">{personal.title} · {personal.subtitle}</span>
+              </span>
+            </div>
             <p className="flex items-center gap-2.5 text-sm text-fg-muted">
               <span className="relative flex size-2">
                 <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/60" />
@@ -72,7 +83,7 @@ export function Contact() {
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {paths.map(({ Icon, eyebrow, title, body, primary, secondary }, i) => (
             <Reveal key={eyebrow} delay={i * 0.08}>
-              <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-ink-1 p-7 transition-colors hover:border-signal/40 md:p-9">
+              <div data-spotlight className="spotlight group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-ink-1 p-7 transition-colors hover:border-signal/40 md:p-9">
                 <div aria-hidden className="absolute -top-20 -right-20 size-56 rounded-full bg-signal/10 blur-[70px]" />
                 <span className="grid size-11 place-items-center rounded-full border border-signal/40 text-signal">
                   <Icon className="size-4" />
@@ -86,7 +97,7 @@ export function Contact() {
                       href={primary.href}
                       target={primary.href.startsWith("http") ? "_blank" : undefined}
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-ink-0 transition-colors hover:bg-signal"
+                      className="btn-shine inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-ink-0 transition-colors hover:bg-signal"
                     >
                       {primary.label} <ArrowUpRight className="size-4" />
                     </a>

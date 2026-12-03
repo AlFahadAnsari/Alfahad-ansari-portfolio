@@ -14,6 +14,11 @@ export const personal = {
   /** TODO: link to your resume PDF (e.g. "/resume.pdf" in /public) to show the download button. */
   resume: "" as string,
   availability: "Open to full-time roles & freelance projects",
+  photo: {
+    /** My real desk photo, colour graded to the site palette (no AI edits to the face). */
+    desk: "/me/alfahad-desk.webp",
+    avatar: "/me/alfahad-avatar.webp",
+  },
   headline: "Building Digital Products. Engineering Intelligent Systems.",
   heroSupport:
     "From production applications to business automation, I turn complex ideas into practical digital solutions.",

@@ -95,7 +95,8 @@ function ProjectCard({ project: p }: { project: Project }) {
     <Link
       href={`/projects/${p.slug}`}
       data-cursor="Open"
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-1 transition-colors hover:border-line-strong"
+      data-spotlight
+      className="spotlight group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-1 transition-colors hover:border-line-strong"
     >
       {/* Visual */}
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-ink-2">

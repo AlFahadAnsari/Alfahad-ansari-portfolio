@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Cursor } from "@/components/layout/Cursor";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { JsonLd } from "@/components/layout/JsonLd";
+import { Spotlight } from "@/components/layout/Spotlight";
 import { personal } from "@/data/personal";
 import { experience } from "@/data/experience";
 import { SITE_URL } from "@/lib/site";
@@ -74,6 +75,7 @@ const personSchema = {
   name: personal.name,
   jobTitle: `${personal.title} · ${personal.subtitle}`,
   url: SITE_URL,
+  image: `${SITE_URL}${personal.photo.avatar}`,
   sameAs: [personal.github, personal.linkedin],
   address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" },
   worksFor: { "@type": "Organization", name: experience[0].company, url: "https://thestarterlabs.com/" },
@@ -101,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <FloatingContact />
           <Cursor />
+          <Spotlight />
         </Providers>
         <div aria-hidden className="grain" />
       </body>

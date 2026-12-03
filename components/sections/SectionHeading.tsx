@@ -1,5 +1,6 @@
 import { SplitText } from "@/components/animations/SplitText";
 import { Reveal } from "@/components/animations/Reveal";
+import { ScrambleText } from "@/components/animations/ScrambleText";
 import { cn } from "@/lib/utils";
 
 type Segment = string | { text: string; className?: string };
@@ -19,8 +20,8 @@ export function SectionHeading({ index, label, title, intro, className, align = 
     <header className={cn("mb-8 md:mb-10", className)}>
       <Reveal className="mb-6 flex items-center gap-4">
         <span className="font-mono text-[11px] tracking-[0.14em] text-signal">{index}</span>
-        <span className="h-px w-10 bg-line-strong" />
-        <span className="eyebrow">{label}</span>
+        <span className="h-px w-10 bg-gradient-to-r from-signal to-line-strong" />
+        <ScrambleText text={label} className="eyebrow" />
       </Reveal>
       <div className={cn("grid gap-8", align === "split" && "md:grid-cols-12 md:items-end")}>
         <h2

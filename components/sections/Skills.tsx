@@ -15,7 +15,7 @@ export function Skills() {
     <section id="skills" className="relative border-t border-line py-12 md:py-16">
       <div className="container-x">
         <SectionHeading
-          index="07"
+          index="08"
           label="Technical Expertise"
           title={["The", accent("toolkit"), "behind the work."]}
           intro="No percentage bars. Just what I've shipped to production, and what I'm building with in projects and exploration."
@@ -54,7 +54,7 @@ export function Skills() {
           </ul>
 
           {/* Detail */}
-          <div className="min-h-[360px] rounded-3xl border border-line bg-ink-1 p-6 md:p-10 lg:col-span-8">
+          <div data-spotlight className="spotlight min-h-[360px] rounded-3xl border border-line bg-ink-1 p-6 md:p-10 lg:col-span-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={group.id}
