@@ -14,6 +14,8 @@ export const experience: ExperienceRole[] = [
     location: "Mumbai, Maharashtra, India · On-site",
     summary:
       "Building production websites, internal products and the automation systems that run the agency's SEO, performance marketing and creative operations.",
+    plain:
+      "I build websites, online stores and the behind the scenes systems for an agency's clients, including Von Diamonds, Milo Jewels, BHOR and Spunge, and I automated the team's repetitive work.",
     metrics: [
       { value: "322 hrs", label: "saved every month by my automation" },
       { value: "4", label: "automation tools live, 2 in development" },
@@ -65,6 +67,7 @@ export const experience: ExperienceRole[] = [
     location: "Thane, Maharashtra, India · On-site",
     summary:
       "Real-world product development on a hotel management application and an attendance tracking system.",
+    plain: "Built features for a hotel management app and an employee attendance system used by real businesses.",
     points: [
       "Developed features for a hotel management application, working across frontend interfaces and backend integrations.",
       "Built and improved React.js components with a focus on reusable UI patterns and a consistent user experience.",
@@ -87,6 +90,7 @@ export const experience: ExperienceRole[] = [
     location: "Mumbai, Maharashtra, India",
     summary:
       "Where the development journey went professional: first real-world tasks across the full MERN stack.",
+    plain: "Built and improved screens and features on live web applications, from what users see to the data behind it.",
     points: [
       "Worked on real-world web development tasks across frontend and backend features using JavaScript, React.js, Node.js and REST APIs.",
       "Developed responsive interfaces and reusable components based on project requirements.",

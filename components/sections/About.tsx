@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { personal } from "@/data/personal";
@@ -7,7 +6,6 @@ import { getProject } from "@/data/projects";
 import { Reveal } from "@/components/animations/Reveal";
 import { SplitText } from "@/components/animations/SplitText";
 import { accent } from "./SectionHeading";
-import { WireCorners } from "@/components/ui/WireCorners";
 
 const facts = [
   { k: "Based in", v: "Mumbai, India" },
@@ -45,23 +43,6 @@ export function About() {
 
           {/* Facts + positioning */}
           <Reveal delay={0.1} className="flex flex-col gap-4 lg:col-span-5">
-            <figure data-spotlight className="spotlight group relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-ink-1">
-              <Image
-                src={personal.photo.desk}
-                alt="Alfahad Ansari coding at his desk"
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover object-[55%_40%] transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-              />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-0/85 via-transparent to-transparent" />
-              <WireCorners />
-              <figcaption className="absolute inset-x-4 bottom-3.5 flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.16em] text-fg-muted uppercase">
-                <span>Alfahad · at the desk · Mumbai</span>
-                <span className="flex items-center gap-1.5 text-emerald-400">
-                  <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" /> Open to work
-                </span>
-              </figcaption>
-            </figure>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
               {facts.map((f) => (
                 <div key={f.k} className="bg-ink-1 p-5">

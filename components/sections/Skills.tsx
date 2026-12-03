@@ -15,7 +15,7 @@ export function Skills() {
     <section id="skills" className="relative border-t border-line py-12 md:py-16">
       <div className="container-x">
         <SectionHeading
-          index="08"
+          index="07"
           label="Technical Expertise"
           title={["The", accent("toolkit"), "behind the work."]}
           intro="No percentage bars. Just what I've shipped to production, and what I'm building with in projects and exploration."

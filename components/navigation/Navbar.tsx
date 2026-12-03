@@ -11,8 +11,8 @@ import { useAnchorNav } from "./useAnchorNav";
 import { cn } from "@/lib/utils";
 
 /** Sections observed for the active nav pill; sub-sections map onto their nav item. */
-const SECTION_IDS = ["top", "about", "work", "automation", "infra", "experience", "skills", "process", "contact"];
-const NAV_FOR: Record<string, string> = { infra: "automation", skills: "experience", process: "experience" };
+const SECTION_IDS = ["top", "about", "work", "automation", "experience", "skills", "process", "contact"];
+const NAV_FOR: Record<string, string> = { skills: "experience", process: "experience" };
 
 export function Navbar() {
   const pathname = usePathname();

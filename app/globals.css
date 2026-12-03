@@ -265,7 +265,7 @@ html.lenis body {
   opacity: 1;
 }
 
-/* Wireframe / blueprint language (process timeline, infra diagram) */
+/* Wireframe / blueprint language (process timeline, design figure) */
 .blueprint {
   background-image:
     linear-gradient(rgb(var(--signal-rgb) / 0.055) 1px, transparent 1px),

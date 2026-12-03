@@ -148,6 +148,8 @@ export interface ExperienceRole {
   duration: string;
   location: string;
   summary: string;
+  /** Plain-language version for non-technical clients: what I did for the business */
+  plain: string;
   points: string[];
   stack: string[];
   metrics?: Metric[];
@@ -180,6 +182,8 @@ export interface SkillGroup {
 export interface ProcessStep {
   id: string;
   title: string;
+  /** shown in brackets after the title, e.g. Design (Wireframe) */
+  tag?: string;
   description: string;
   outputs: string[];
   /** Gantt bar on a 0–14 relative timeline (sized per project, not real weeks) */

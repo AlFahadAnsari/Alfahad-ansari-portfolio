@@ -55,6 +55,11 @@ export function Footer() {
                 </a>
               </li>
             )}
+            <li>
+              <a href={`tel:+${personal.phoneIntl}`} className="inline-flex items-center gap-1.5 text-fg-muted hover:text-fg">
+                {personal.phone}
+              </a>
+            </li>
           </ul>
         </div>
       </div>

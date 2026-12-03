@@ -77,6 +77,8 @@ const personSchema = {
   url: SITE_URL,
   image: `${SITE_URL}${personal.photo.avatar}`,
   sameAs: [personal.github, personal.linkedin],
+  email: `mailto:${personal.email}`,
+  telephone: `+${personal.phoneIntl}`,
   address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" },
   worksFor: { "@type": "Organization", name: experience[0].company, url: "https://thestarterlabs.com/" },
   knowsAbout: ["React", "Next.js", "Node.js", "Express.js", "PostgreSQL", "MongoDB", "Prisma", "Business automation", "LLM integrations"],

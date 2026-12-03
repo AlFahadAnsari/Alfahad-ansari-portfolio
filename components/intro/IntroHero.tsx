@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { WireCorners } from "@/components/ui/WireCorners";
 import { personal } from "@/data/personal";
 import { Magnetic } from "@/components/animations/Magnetic";
 import { useAnchorNav } from "@/components/navigation/useAnchorNav";
@@ -126,9 +127,6 @@ export function IntroHero() {
         >
           <div className="container-x grid items-center gap-8 md:grid-cols-12 md:gap-12">
             <div className="text-center md:col-span-7 md:text-left">
-              <span className="relative mx-auto mb-5 block size-20 md:hidden">
-                <Image src={personal.photo.avatar} alt="" fill sizes="80px" className="rounded-full border-2 border-signal/70 object-cover" />
-              </span>
               <p className="mx-auto w-fit font-mono text-[11px] tracking-[0.18em] text-signal uppercase md:mx-0">
                 {personal.title} · {personal.subtitle}
               </p>
@@ -163,20 +161,60 @@ export function IntroHero() {
                   </Link>
                 </Magnetic>
               </div>
+              {/* mobile: direct contact under the buttons */}
+              <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-xs text-fg-muted md:hidden">
+                <a href={`tel:+${personal.phoneIntl}`} tabIndex={finalLive ? 0 : -1} className="inline-flex items-center gap-1.5 hover:text-signal">
+                  <Phone className="size-3.5 text-signal" /> {personal.phone}
+                </a>
+                <a href={`mailto:${personal.email}`} tabIndex={finalLive ? 0 : -1} className="inline-flex items-center gap-1.5 hover:text-signal">
+                  <Mail className="size-3.5 text-signal" /> {personal.email}
+                </a>
+              </div>
             </div>
 
-            {/* portrait reveal */}
-            <motion.figure
-              style={{ scale: portraitScale }}
-              className="relative mx-auto hidden aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-3xl border border-signal/40 shadow-[0_40px_120px_-30px_rgb(var(--signal-rgb)/0.45)] md:col-span-5 md:block"
-            >
-              <Image src={personal.photo.desk} alt="Alfahad Ansari coding at his desk" fill sizes="420px" className="object-cover object-[58%_40%]" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-0/90 via-transparent to-transparent" />
-              <figcaption className="absolute inset-x-5 bottom-4">
-                <span className="block font-mono text-[10px] tracking-[0.18em] text-signal uppercase">That&apos;s me</span>
-                <span className="mt-1 block text-sm text-fg-muted">Coding at the desk, Mumbai</span>
-              </figcaption>
-            </motion.figure>
+            {/* direct contact card */}
+            <motion.div style={{ scale: portraitScale }} className="relative mx-auto hidden w-full max-w-[420px] md:col-span-5 md:block">
+              <div className="relative rounded-3xl border border-signal/40 bg-ink-0/75 p-7 shadow-[0_40px_120px_-30px_rgb(var(--signal-rgb)/0.45)] backdrop-blur-md">
+                <WireCorners />
+                <p className="flex items-center gap-2.5 text-sm text-fg-muted">
+                  <span className="relative flex size-2">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/60" />
+                    <span className="relative size-2 rounded-full bg-emerald-400" />
+                  </span>
+                  {personal.availability}
+                </p>
+                <ul className="mt-6 divide-y divide-line border-y border-line">
+                  {[
+                    { Icon: Phone, k: "Call / WhatsApp", v: personal.phone, href: `tel:+${personal.phoneIntl}` },
+                    { Icon: Mail, k: "Email", v: personal.email, href: `mailto:${personal.email}` },
+                    { Icon: MapPin, k: "Based in", v: "Mumbai, India · remote worldwide", href: "" },
+                  ].map(({ Icon, k, v, href }) => {
+                    const body = (
+                      <>
+                        <span className="grid size-9 shrink-0 place-items-center rounded-full border border-signal/40 text-signal">
+                          <Icon className="size-4" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-mono text-[10px] tracking-[0.16em] text-fg-dim uppercase">{k}</span>
+                          <span className="block truncate text-[15px]">{v}</span>
+                        </span>
+                      </>
+                    );
+                    return (
+                      <li key={k}>
+                        {href ? (
+                          <a href={href} tabIndex={finalLive ? 0 : -1} className="flex items-center gap-3.5 py-3.5 transition-colors hover:text-signal">
+                            {body}
+                          </a>
+                        ) : (
+                          <span className="flex items-center gap-3.5 py-3.5">{body}</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </motion.div>
           </div>
         </motion.div>
 

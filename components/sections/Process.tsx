@@ -30,7 +30,7 @@ export function Process() {
     <section id="process" className="relative border-t border-line py-12 md:py-16">
       <div className="container-x">
         <SectionHeading
-          index="09"
+          index="08"
           label="How a project runs"
           title={["Clear stages,", accent("weekly"), "visibility."]}
           intro="A staging link you can open early, a check-in every week and care that continues after launch. Here is the blueprint."
@@ -51,7 +51,7 @@ export function Process() {
           <div className="no-scrollbar -mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
             <div className="relative min-w-[680px] md:min-w-[760px]">
               {/* header markers */}
-              <div className="grid grid-cols-[112px_1fr] md:grid-cols-[180px_1fr] items-end border-b border-dashed border-signal/30 pb-2 font-mono text-[10px] tracking-[0.16em] text-fg-dim uppercase">
+              <div className="grid grid-cols-[112px_1fr] md:grid-cols-[210px_1fr] items-end border-b border-dashed border-signal/30 pb-2 font-mono text-[10px] tracking-[0.16em] text-fg-dim uppercase">
                 <span>Phase</span>
                 <div className="relative h-4">
                   {markers.map((m) => (
@@ -65,7 +65,7 @@ export function Process() {
               {/* rows */}
               <div className="relative">
                 {/* blueprint grid + marker guides + scan line */}
-                <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 left-[112px] md:left-[180px]">
+                <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 left-[112px] md:left-[210px]">
                   <div className="blueprint absolute inset-0 opacity-70" />
                   {Array.from({ length: COLS - 1 }).map((_, i) => (
                     <span key={i} className="absolute inset-y-0 w-px bg-line" style={{ left: pct(i + 1) }} />
@@ -89,7 +89,7 @@ export function Process() {
                           onClick={() => setActive(i)}
                           aria-pressed={on}
                           className={cn(
-                            "group grid w-full grid-cols-[112px_1fr] md:grid-cols-[180px_1fr] items-center border-b border-line/70 py-3.5 text-left transition-colors",
+                            "group grid w-full grid-cols-[112px_1fr] md:grid-cols-[210px_1fr] items-center border-b border-line/70 py-3.5 text-left transition-colors",
                             on && "bg-signal/[0.04]",
                           )}
                         >
@@ -103,7 +103,11 @@ export function Process() {
                               {p.id}
                             </span>
                             <span>
-                              <span className={cn("block font-medium transition-colors", on ? "text-fg" : "text-fg-muted group-hover:text-fg")}>{p.title}</span>
+                              <span className={cn("block font-medium transition-colors", on ? "text-fg" : "text-fg-muted group-hover:text-fg")}>
+                                {p.title}
+                                {p.tag && <span className="hidden font-normal text-fg-dim md:inline"> ({p.tag})</span>}
+                              </span>
+                              {p.tag && <span className="block font-mono text-[10px] text-fg-dim md:hidden">({p.tag})</span>}
                               <span className="hidden font-mono text-[10px] tracking-[0.14em] text-fg-dim uppercase md:block">Step {p.id}</span>
                             </span>
                           </span>
@@ -151,7 +155,7 @@ export function Process() {
                 </ol>
 
                 {/* weekly check-ins */}
-                <div className="grid grid-cols-[112px_1fr] md:grid-cols-[180px_1fr] items-center py-4">
+                <div className="grid grid-cols-[112px_1fr] md:grid-cols-[210px_1fr] items-center py-4">
                   <span className="flex items-center gap-3 pr-3">
                     <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-emerald-400/50 font-mono text-xs text-emerald-400">✓</span>
                     <span>
@@ -192,13 +196,11 @@ export function Process() {
                 <div className={step.title === "Design" ? "md:col-span-5" : "md:col-span-7"}>
                   <p className="font-mono text-[10.5px] tracking-[0.16em] text-signal uppercase">
                     Fig. {step.id} · {step.title}
+                    {step.tag && ` (${step.tag})`}
                   </p>
                   <p className="mt-2 leading-relaxed text-fg-muted">{step.description}</p>
                   {step.title === "Design" && (
                     <>
-                      <p className="mt-3 text-sm leading-relaxed text-fg-dim">
-                        Every screen starts as a wireframe to agree on layout and flow, then becomes a pixel ready mockup you sign off before any code is written.
-                      </p>
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {step.outputs.map((o) => (
                           <li key={o} className="wire rounded-md px-2.5 py-1 font-mono text-[11px] text-fg-muted">

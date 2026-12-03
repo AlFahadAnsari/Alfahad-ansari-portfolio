@@ -6,17 +6,15 @@ export const personal = {
   location: "Mumbai, Maharashtra, India",
   github: "https://github.com/alfahadansari",
   linkedin: "https://www.linkedin.com/in/alfahad-ansari/",
-  /**
-   * TODO: add your personal email to show it in the contact section.
-   * Left empty on purpose, the site hides the email link until it's set.
-   */
-  email: "" as string,
+  email: "alfahadansari378@gmail.com" as string,
+  phone: "+91 75060 22336",
+  /** digits only, for tel: and WhatsApp links */
+  phoneIntl: "917506022336",
   /** TODO: link to your resume PDF (e.g. "/resume.pdf" in /public) to show the download button. */
   resume: "" as string,
   availability: "Open to full-time roles & freelance projects",
+  /** My photo appears only in the first fold (3D intro + this avatar), nowhere else on the site. */
   photo: {
-    /** My real desk photo, colour graded to the site palette (no AI edits to the face). */
-    desk: "/me/alfahad-desk.webp",
     avatar: "/me/alfahad-avatar.webp",
   },
   headline: "Building Digital Products. Engineering Intelligent Systems.",

@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { ArrowUpRight, Briefcase, Download, Mail, Rocket } from "lucide-react";
+import { ArrowUpRight, Briefcase, Download, Mail, MessageCircle, Phone, Rocket } from "lucide-react";
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from "@/components/ui/brand-icons";
 import { personal } from "@/data/personal";
 import { Magnetic } from "@/components/animations/Magnetic";
@@ -31,6 +30,8 @@ export function Contact() {
   ];
 
   const links = [
+    { label: "Call", sub: personal.phone, href: `tel:+${personal.phoneIntl}`, Icon: Phone },
+    { label: "WhatsApp", sub: personal.phone, href: `https://wa.me/${personal.phoneIntl}`, Icon: MessageCircle },
     { label: "LinkedIn", sub: "linkedin.com/in/alfahad-ansari", href: personal.linkedin, Icon: Linkedin },
     { label: "GitHub", sub: "github.com/alfahadansari", href: personal.github, Icon: Github },
     ...(personal.email ? [{ label: "Email", sub: personal.email, href: `mailto:${personal.email}`, Icon: Mail }] : []),
@@ -43,7 +44,7 @@ export function Contact() {
 
       <div className="container-x">
         <Reveal className="mb-6 flex items-center gap-4">
-          <span className="font-mono text-[11px] tracking-[0.14em] text-signal">10</span>
+          <span className="font-mono text-[11px] tracking-[0.14em] text-signal">09</span>
           <span className="h-px w-10 bg-line-strong" />
           <span className="eyebrow">Contact</span>
         </Reveal>
@@ -57,8 +58,8 @@ export function Contact() {
           </h2>
           <Reveal className="md:col-span-4">
             <div className="mb-4 flex items-center gap-3">
-              <span className="relative size-14 shrink-0">
-                <Image src={personal.photo.avatar} alt="Alfahad Ansari" fill sizes="56px" className="rounded-full border border-signal/50 object-cover" />
+              <span className="relative grid size-14 shrink-0 place-items-center rounded-full border border-signal/50 bg-signal-soft font-mono text-sm tracking-[0.08em] text-signal">
+                AA
                 <span className="absolute right-0 bottom-0 size-3.5 rounded-full border-2 border-ink-0 bg-emerald-400" />
               </span>
               <span>
@@ -122,7 +123,7 @@ export function Contact() {
             <li key={label}>
               <a
                 href={href}
-                target={href.startsWith("mailto") ? undefined : "_blank"}
+                target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
                 className="group inline-flex items-center gap-3 rounded-full border border-line px-4 py-2.5 transition-colors hover:border-signal/50"
               >
